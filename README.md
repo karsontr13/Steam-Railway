@@ -15,7 +15,7 @@ the only recordings are a few sounds with their own licences (see Credits).
 
 ## Requirements
 
-- The Long Dark, MelonLoader 0.7.x
+- The Long Dark, MelonLoader 0.7.2
 - `ModData.dll` (saves the mod's data with each save game)
 - ModComponent (loads the dynamite item and the bridge repair recipes from the mod's item pack)
 - Optional: ModSettings. With it the mod's options appear under Options > Mod Settings > Steam Railway; without it
