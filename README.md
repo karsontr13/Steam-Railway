@@ -11,6 +11,9 @@ the only recordings are a few sounds with their own licences (see Credits).
 
 # ⚠️**Warning:** This mod changes the terrain on the island: Closed passages will now be open; destroyed bridges will be repaired; and most of the train cars that were stranded on the tracks will no longer be there. Back up your save files!
 
+## For bug reports
+
+- **A rare failed save at a region change** ("Saving the game failed. Check that enough storage space is available") could not be reproduced. The log now records the steps a region change goes through and, if the game reports a failed save, the reason it gives and what the railway was doing. If it happens to you, please send `MelonLoader/Latest.log` and `Player.log` (from `AppData/LocalLow/Hinterland/TheLongDark`).
 ---
 
 ## Requirements
