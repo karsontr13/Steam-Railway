@@ -209,6 +209,10 @@ namespace SteamRailway
         static readonly Dictionary<string, SteamSimulation> s_Sims = new Dictionary<string, SteamSimulation>();
         static float s_NextHover;
 
+        /// A line for the log: where the railway stands (used when the game reports a failed save).
+        public static string DescribeState() =>
+            $"Region {s_Scene}, {s_Trains.Count} train(s), transiting {s_Transiting}, departing {(s_Departing != null)}, pending arrival {(s_Save != null && s_Save.Arrival != null)}.";
+
         public static bool IsOurTrain(TrainCar car) => car != null && car.name.StartsWith(TrainBuilder.NamePrefix);
         public static bool IsOurGuid(string guid) => guid != null && s_OurGuids.Contains(guid);
 

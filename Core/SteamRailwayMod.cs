@@ -1,7 +1,7 @@
 using MelonLoader;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(SteamRailway.SteamRailwayMod), "SteamRailway", "0.1.2", "Hamsi Buglama")]
+[assembly: MelonInfo(typeof(SteamRailway.SteamRailwayMod), "SteamRailway", "0.1.3", "Hamsi Buglama")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 // The in-game settings page needs ModSettings; without it the mod runs on its preferences file alone.
 [assembly: MelonOptionalDependencies("ModSettings")]
@@ -126,6 +126,7 @@ namespace SteamRailway
         {
             if (!Enabled) return;
             GameVolume.Update();
+            AudioListenerKeeper.Maintain();
             RailwayManager.Update();
             if (DeveloperToolsEnabled) DeveloperTools.Update();
             if (EditorEnabled) RouteEditor.Update();

@@ -75,6 +75,7 @@ namespace SteamRailway
         const float PieceMatchToleranceInSquareMeters = 0.01f;
         const float MinimumSegmentLengthInMeters = 1e-4f;
         const float MinimumPointSpacingInMeters = 1f;
+        const float TallColliderHeightInMeters = 1.2f;
         const float StrayPieceReachInMeters = 2.5f;
         const float StrayPieceBelowInMeters = 1.5f;
         const float MinimumPathLengthInMeters = 0.01f;
@@ -568,6 +569,8 @@ namespace SteamRailway
                 if (Obstacles.IsInUnrepairedBridge(transform.position.x, transform.position.z)) continue;
                 bool any = false;
                 foreach (var renderer in transform.GetComponentsInChildren<Renderer>(true)) { renderer.enabled = false; any = true; }
+                // the flat collider stays under the new rail; a tall one (a broken piece) would stand there as an invisible wall
+                foreach (var collider in transform.GetComponentsInChildren<Collider>(true)) if (collider.bounds.size.y > TallColliderHeightInMeters) collider.enabled = false;
                 var lodGroup = transform.GetComponent<LODGroup>();
                 if (lodGroup != null) lodGroup.enabled = false;
                 if (!any)
@@ -749,7 +752,7 @@ namespace SteamRailway
                 {
                     if (s_UsedPieces.Contains(transform.GetInstanceID())) continue;
                     if (!OnTrack(track, transform, StrayPieceReachInMeters, StrayPieceBelowInMeters)) continue;
-                    Hide(transform, false);
+                    Hide(transform, true);
                     hidden++;
                 }
             }
